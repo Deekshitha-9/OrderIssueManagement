@@ -1,0 +1,222 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "orderissue2",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "89da1d68-54a3-40d8-a857-3ef09b43f26f"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/my/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "orderissue2.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "orderList",
+          "target": "orderList"
+        },
+        {
+          "pattern": "order({key}):?query:",
+          "name": "orderObjectPage",
+          "target": "orderObjectPage"
+        },
+        {
+          "pattern": "order({key})/OrdertoIssue({key2}):?query:",
+          "name": "IssueObjectPage",
+          "target": "IssueObjectPage"
+        }
+      ],
+      "targets": {
+        "orderList": {
+          "type": "Component",
+          "id": "orderList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/order",
+              "variantManagement": "Page",
+              "navigation": {
+                "order": {
+                  "detail": {
+                    "route": "orderObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "orderObjectPage": {
+          "type": "Component",
+          "id": "orderObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/order",
+              "navigation": {
+                "OrdertoIssue": {
+                  "detail": {
+                    "route": "IssueObjectPage"
+                  }
+                }
+              },
+              "content": {
+                "footer": {
+                  "actions": {
+                    "SendForApproval": {
+                      "press": "orderissue2.ext.controller.SendForApproval.SendForApproval",
+                      "visible": "{= !${ui>/isEditable}}",
+                      "enabled": true,
+                      "text": "Send For Approval"
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "ApprovalHistory": {
+                      "template": "orderissue2.ext.fragment.ApprovalHistory",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Issue"
+                      },
+                      "title": "{i18n>Approval History}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "IssueObjectPage": {
+          "type": "Component",
+          "id": "IssueObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/order/OrdertoIssue",
+              "content": {
+                "body": {
+                  "sections": {
+                    "Attachments": {
+                      "template": "orderissue2.ext.fragment.Attachments",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "GeneralInformation"
+                      },
+                      "title": "Attachments"
+                    },
+                    "Comments": {
+                      "template": "orderissue2.ext.fragment.Comments",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "GeneralInformation"
+                      },
+                      "title": "Comments"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController#orderissue2::orderObjectPage": {
+            "controllerName": "orderissue2.ext.controller.Order"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController#orderissue2::IssueObjectPage": {
+            "controllerName": "orderissue2.ext.controller.Issue"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "name": "OrderIssuseManagment",
+  "name": "orderissusemanagment",
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "dependencies": {
@@ -11,8 +11,8 @@
     "@cap-js/sqlite": "^2",
     "@sap/cds-dk": "^9",
     "cds-plugin-ui5": "^0.13.0",
-    "rimraf": "^5.0.5",
-    "mbt": "^1.2.29"
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
   },
   "scripts": {
     "start": "cds-serve",
@@ -20,10 +20,13 @@
     "undeploy": "cf undeploy OrderIssuseManagment --delete-services --delete-service-keys --delete-service-brokers",
     "build": "rimraf resources mta_archives && mbt build --mtar archive",
     "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
-    "watch-order": "cds watch --open order/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-approver": "cds watch --open approver/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-custtoorder": "cds watch --open custtoorder/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-approval": "cds watch --open approval/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-basic": "cds watch --open basic/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-approverdemo": "cds watch --open approverdemo/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-orederdem": "cds watch --open orederdem/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-orderissue2": "cds watch --open orderissue2/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-approvers": "cds watch --open approvers/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [
@@ -31,15 +34,29 @@
   ],
   "sapux": [
     "app/customer",
-    "app/order",
     "app/approver",
     "app/customer",
     "app/custtoorder",
-    "app/approval"
+    "app/approverdemo",
+    "app/orederdem",
+    "app/orderissue2",
+    "app/approvers"
   ],
   "cds": {
     "requires": {
       "db": "hana"
     }
-  }
+  },
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deekshitha-9/SAP-BTP.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Deekshitha-9/SAP-BTP/issues"
+  },
+  "homepage": "https://github.com/Deekshitha-9/SAP-BTP#readme"
 }

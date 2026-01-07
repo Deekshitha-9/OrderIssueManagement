@@ -23,23 +23,25 @@ entity Order {
     OrderStatus     : String;
     OrdertoIssue    : Composition of many Issue on OrdertoIssue.IssuetoOrder = $self;
     OrdertoCustomer : Association to one Customer on OrdertoCustomer.CustomerID = CustomerID;
+    OrdertoApprovalHistory : Composition of many ApprovalHistory on OrdertoApprovalHistory.ApprovalHistorytoOrder= $self;
 }
 
-entity Issue {
+entity Issue:managed {
   key IssueID            : String @UI.Placeholder:'Issue ID' @readonly;
   key OrderID            : String @UI.Placeholder:'Order ID' @readonly;
+    InstanceId           : String;
     IssueTypes           : Association to IssueTypes;
     SolutionTypes        : Association to SolutionTypes;
     IssueStatus          : Association to IssueStatus;
     IssuetoOrder         : Association to one Order on IssuetoOrder.OrderID = OrderID;
     IssuetoComment       : Composition of many Comment on IssuetoComment.CommenttoIssuse = $self;
     IssuetoAttachment    : Composition of many Attachment on IssuetoAttachment.AttachmenttoIssuse = $self;
+    IssuetoApprovalHistory: Composition of many ApprovalHistory on IssuetoApprovalHistory.ApprovalHistorytoIssue = $self;
 }
 
 entity Comment: cuid, managed {
-    key IssueID     : String ;
+    IssueID         : String ;
     CommentText     : String;
-    ApproverText   :String;
     CommenttoIssuse : Association to one Issue on CommenttoIssuse.IssueID = IssueID;
 }
 
@@ -71,4 +73,25 @@ entity IssueStatus {
   
 }
 
+entity Approvers{
+    @readonly
+    key approverId:String;
+    approverName:String;
+    approverEmail:String;
+    approverLevel:Integer;
+    
+}
 
+entity ApprovalHistory : cuid, managed {
+    key IssueID        : String;
+    key OrderID        : String;
+    approverLevel       : Integer;
+    approverName     : String;
+    approverEmail   : String;
+    Status          : String;   
+    ApprovedAt     : Timestamp;
+    DaysTaken      : Integer;
+
+    ApprovalHistorytoIssue : Association to one Issue on ApprovalHistorytoIssue.IssueID = IssueID;
+    ApprovalHistorytoOrder :  Association to one Order on ApprovalHistorytoOrder.OrderID = OrderID;
+}

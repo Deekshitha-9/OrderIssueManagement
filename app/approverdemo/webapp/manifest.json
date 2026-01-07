@@ -1,0 +1,191 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "approverdemo",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "5cd57928-35fc-4eb8-866b-c4da9de72f50"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/issueservice/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "approverdemo.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "IssueList",
+          "target": "IssueList"
+        },
+        {
+          "pattern": "Issue({key}):?query:",
+          "name": "IssueObjectPage",
+          "target": "IssueObjectPage"
+        }
+      ],
+      "targets": {
+        "IssueList": {
+          "type": "Component",
+          "id": "IssueList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Issue",
+              "variantManagement": "Page",
+              "navigation": {
+                "Issue": {
+                  "detail": {
+                    "route": "IssueObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "IssueObjectPage": {
+          "type": "Component",
+          "id": "IssueObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Issue",
+              "content": {
+                "footer": {
+                  "actions": {
+                    "Approve": {
+                      "press": "approverdemo.ext.controller.Approve.Approve",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Approve"
+                    },
+                    "Reject": {
+                      "press": "approverdemo.ext.controller.Reject.Reject",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Reject",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Approve"
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "Comments": {
+                      "template": "approverdemo.ext.fragment.Comments",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "GeneratedFacet1"
+                      },
+                      "title": "Comments"
+                    },
+                    "Attachments": {
+                      "template": "approverdemo.ext.fragment.Attachments",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Comments"
+                      },
+                      "title": "Attachments"
+                    },
+                    "ApprovalHistory": {
+                      "template": "approverdemo.ext.fragment.ApprovalHistory",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Attachments"
+                      },
+                      "title": "Approval History"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
